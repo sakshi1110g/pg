@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Password Generator App</title>
+<style>
+    * {
+        font-size: 22px;
+        text-align: center;
+        font-family: Cambria, sans-serif;
+    }
+    h1 {
+        margin: 2%;
+    }
+    body {
+        background-color: floralwhite;
+    }
+    .fc {
+        border: solid;
+        width: 50%;
+        border-radius: 20px;
+        background-color: beige;
+        padding: 2%;
+        margin: auto;
+    }
+    input[type="number"] {
+        width: 50%;
+        padding: 8px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #aaa;
+    }
+    input[type="submit"] {
+        padding: 10px 20px;
+        font-size: 20px;
+        border-radius: 15px;
+        background-color: lightgreen;
+        border: none;
+        cursor: pointer;
+    }
+    input[type="submit"]:hover {
+        background-color: darkgreen;
+        color: white;
+    }
+</style>
+<script>
+function show(event) {
+    event.preventDefault();
+
+    let len = document.getElementById("len");
+    let uc = document.getElementById("uc");
+    let di = document.getElementById("di");
+    let sp = document.getElementById("sp");
+    let msg = document.getElementById("msg");
+
+    if (len.value === "") {
+        alert("Length cannot be empty");
+        msg.innerHTML = "";
+        len.focus();
+        return;
+    }
+
+    let text = "abcdefghijklmnopqrstuvwxyz";
+
+    if (uc.checked) text += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if (di.checked) text += "0123456789";
+    if (sp.checked) text += "!@#$%^&*()<>{}[]";
+
+    let pw = "";
+    let le = parseInt(len.value);
+
+    for (let i = 1; i <= le; i++) {
+        let r = Math.floor(Math.random() * text.length);
+        pw += text[r];
+    }
+
+    msg.innerHTML = pw;
+}
+</script>
+</head>
+<body>
+    <h1>🔐 Password Generator App</h1>
+    <div class="fc">
+        <form onsubmit="show(event)">
+            <label>Password Length</label><br/>
+            <input type="number" id="len" placeholder="Enter Password Length" /><br/><br/>
+
+            <label>Select Options</label><br/>
+            <input type="checkbox" id="uc" /> Uppercase<br/>
+            <input type="checkbox" id="di" /> Digits<br/>
+            <input type="checkbox" id="sp" /> Special Characters<br/><br/>
+
+            <input type="submit" value="Generate Password"/>
+        </form>
+    </div>
+    <br/>
+    <h2 id="msg"></h2>
+</body>
+</html>
